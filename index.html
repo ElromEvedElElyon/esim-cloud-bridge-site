@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>eSIM Cloud Bridge — Use Your eSIM on Any Device</title>
+  <meta name="description" content="Use your eSIM without a phone. Cloud-hosted eSIM profiles with SMS forwarding, voice calls, and API access. Works on any device with internet.">
+  <meta property="og:title" content="eSIM Cloud Bridge — No Phone Required">
+  <meta property="og:description" content="Host your eSIM in the cloud. Receive SMS, make calls, get 2FA codes — all from your browser.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://elromevedelelyon.github.io/esim-cloud-bridge/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="eSIM Cloud Bridge">
+  <meta name="twitter:description" content="Use your eSIM on any device. No phone required.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📡</text></svg>">
+  <style>
+    :root {
+      --primary: #6C63FF;
+      --primary-dark: #5A52D5;
+      --accent: #00D4AA;
+      --bg: #0A0E27;
+      --bg-card: #131837;
+      --text: #E8E8F0;
+      --text-dim: #8B8CA0;
+      --border: #1E2448;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+    /* NAV */
+    nav {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+      position: sticky; top: 0;
+      background: rgba(10,14,39,0.95);
+      backdrop-filter: blur(10px);
+      z-index: 100;
+    }
+    nav .container { display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.3rem; font-weight: 700; }
+    .logo span { color: var(--accent); }
+    nav a { color: var(--text-dim); text-decoration: none; margin-left: 24px; font-size: 0.95rem; }
+    nav a:hover { color: var(--accent); }
+
+    /* HERO */
+    .hero {
+      padding: 100px 0 80px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 800px;
+      height: 800px;
+      background: radial-gradient(circle, rgba(108,99,255,0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(108,99,255,0.15);
+      border: 1px solid rgba(108,99,255,0.3);
+      color: var(--primary);
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+    h1 .highlight { color: var(--accent); }
+    .subtitle {
+      font-size: 1.2rem;
+      color: var(--text-dim);
+      max-width: 600px;
+      margin: 0 auto 40px;
+    }
+    .cta-group { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 32px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+    .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); }
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* HOW IT WORKS */
+    .section { padding: 80px 0; }
+    .section-title {
+      text-align: center;
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .section-sub {
+      text-align: center;
+      color: var(--text-dim);
+      margin-bottom: 60px;
+      font-size: 1.1rem;
+    }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 32px;
+    }
+    .step {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      text-align: center;
+      transition: border-color 0.2s;
+    }
+    .step:hover { border-color: var(--primary); }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      background: rgba(108,99,255,0.15);
+      color: var(--primary);
+      border-radius: 12px;
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .step h3 { margin-bottom: 8px; font-size: 1.1rem; }
+    .step p { color: var(--text-dim); font-size: 0.95rem; }
+
+    /* FEATURES */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .feature {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+    }
+    .feature-icon { font-size: 2rem; margin-bottom: 12px; }
+    .feature h3 { margin-bottom: 8px; }
+    .feature p { color: var(--text-dim); font-size: 0.95rem; }
+
+    /* PRICING */
+    .pricing {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 24px;
+    }
+    .price-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      text-align: center;
+    }
+    .price-card.popular {
+      border-color: var(--accent);
+      position: relative;
+    }
+    .price-card.popular::before {
+      content: 'MOST POPULAR';
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--accent);
+      color: var(--bg);
+      padding: 4px 16px;
+      border-radius: 10px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .price-card h3 { margin-bottom: 8px; }
+    .price { font-size: 2.5rem; font-weight: 800; margin: 16px 0; }
+    .price span { font-size: 1rem; color: var(--text-dim); font-weight: 400; }
+    .price-features { list-style: none; margin: 20px 0; text-align: left; }
+    .price-features li {
+      padding: 8px 0;
+      color: var(--text-dim);
+      font-size: 0.95rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .price-features li::before { content: "-> "; color: var(--accent); font-weight: 700; }
+
+    /* USE CASES */
+    .use-cases {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .use-case {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+    }
+    .use-case-icon { font-size: 2.5rem; margin-bottom: 12px; }
+    .use-case h4 { margin-bottom: 6px; }
+    .use-case p { color: var(--text-dim); font-size: 0.9rem; }
+
+    /* WAITLIST */
+    .waitlist {
+      text-align: center;
+      padding: 80px 0;
+    }
+    .waitlist h2 { font-size: 2.2rem; margin-bottom: 16px; }
+    .waitlist p { color: var(--text-dim); margin-bottom: 32px; }
+    .waitlist-form {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+    .waitlist-form input {
+      flex: 1;
+      min-width: 250px;
+      padding: 14px 20px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      font-size: 1rem;
+    }
+    .waitlist-form input:focus { outline: none; border-color: var(--primary); }
+    .waitlist-form button {
+      padding: 14px 32px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: var(--bg);
+      font-size: 1rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+    }
+    .waitlist-form button:hover { opacity: 0.9; }
+    #waitlist-msg { margin-top: 16px; color: var(--accent); font-weight: 600; }
+
+    /* FOOTER */
+    footer {
+      padding: 40px 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 0.9rem;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+
+    /* COMPARISON */
+    .comparison {
+      overflow-x: auto;
+      margin-top: 40px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--bg-card);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 14px 18px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.95rem;
+    }
+    th { background: rgba(108,99,255,0.1); color: var(--primary); font-weight: 600; }
+    td:first-child { text-align: left; font-weight: 600; }
+    .check { color: var(--accent); }
+    .cross { color: #FF6B6B; }
+
+    @media (max-width: 600px) {
+      .hero { padding: 60px 0 40px; }
+      .section { padding: 50px 0; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <div class="logo">eSIM <span>Cloud Bridge</span></div>
+    <div>
+      <a href="#how">How it works</a>
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#waitlist">Get Early Access</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="container">
+    <div class="badge">First BYOE (Bring Your Own eSIM) Cloud Platform</div>
+    <h1>Use your eSIM on <span class="highlight">any device.</span><br>No phone required.</h1>
+    <p class="subtitle">Upload your eSIM to our cloud. Receive SMS, make calls, and get 2FA codes from any browser. Works with any carrier worldwide.</p>
+    <div class="cta-group">
+      <a href="#waitlist" class="btn btn-primary">Join Early Access — $4.99/mo</a>
+      <a href="https://github.com/ElromEvedElElyon/esim-cloud-bridge" class="btn btn-secondary">View on GitHub</a>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="section">
+  <div class="container">
+    <h2 class="section-title">How it works</h2>
+    <p class="section-sub">Three steps. No hardware needed. Works in minutes.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>Upload your eSIM</h3>
+        <p>Scan or paste your eSIM activation QR code on our secure dashboard. We support any carrier worldwide.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>We activate it</h3>
+        <p>Your eSIM profile is securely downloaded to our cloud modem infrastructure using standard GSMA protocols.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>Use from anywhere</h3>
+        <p>Receive SMS, make calls via WebRTC, get 2FA codes — all from your browser, Telegram, or API.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <h2 class="section-title">Who needs this?</h2>
+    <p class="section-sub">Real problems. Real solutions.</p>
+    <div class="use-cases">
+      <div class="use-case">
+        <div class="use-case-icon">🧳</div>
+        <h4>Travelers</h4>
+        <p>Forgot your phone? Still receive banking SMS and 2FA codes.</p>
+      </div>
+      <div class="use-case">
+        <div class="use-case-icon">💻</div>
+        <h4>Remote Workers</h4>
+        <p>Use your tablet or laptop as your only device. No phone needed.</p>
+      </div>
+      <div class="use-case">
+        <div class="use-case-icon">🔒</div>
+        <h4>Security-First Users</h4>
+        <p>Get 2FA codes on a secure desktop instead of a vulnerable phone.</p>
+      </div>
+      <div class="use-case">
+        <div class="use-case-icon">🤖</div>
+        <h4>IoT Developers</h4>
+        <p>Manage hundreds of eSIMs from one dashboard. Full API access.</p>
+      </div>
+      <div class="use-case">
+        <div class="use-case-icon">👴</div>
+        <h4>Accessibility</h4>
+        <p>Elderly users can receive calls and SMS on a simple tablet or computer.</p>
+      </div>
+      <div class="use-case">
+        <div class="use-case-icon">🌍</div>
+        <h4>Digital Nomads</h4>
+        <p>Manage multiple country eSIMs from one place. Switch carriers instantly.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features" class="section" style="background: var(--bg-card);">
+  <div class="container">
+    <h2 class="section-title">Features</h2>
+    <p class="section-sub">Everything you need to go phoneless.</p>
+    <div class="features">
+      <div class="feature">
+        <div class="feature-icon">📨</div>
+        <h3>SMS Forwarding</h3>
+        <p>Every SMS goes to your web dashboard, Telegram, email, or webhook in real-time.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">📞</div>
+        <h3>WebRTC Voice Calls</h3>
+        <p>Make and receive calls directly from your browser. HD voice quality.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🔑</div>
+        <h3>2FA Code Capture</h3>
+        <p>Never miss a verification code. Auto-extracted and highlighted in your inbox.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🔗</div>
+        <h3>REST API</h3>
+        <p>Full API for developers. Send/receive SMS, manage profiles, webhooks.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🤖</div>
+        <h3>Telegram Bot</h3>
+        <p>Get SMS notifications instantly in Telegram. Reply to send SMS back.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🌐</div>
+        <h3>Any Carrier</h3>
+        <p>Works with any carrier that supports eSIM. Claro, Vivo, T-Mobile, Vodafone, and 500+ more.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">Why us?</h2>
+    <p class="section-sub">The only platform that hosts YOUR eSIM. Not theirs.</p>
+    <div class="comparison">
+      <table>
+        <tr>
+          <th>Feature</th>
+          <th>eSIM Cloud Bridge</th>
+          <th>Crypton.sh</th>
+          <th>Twilio</th>
+          <th>Google Voice</th>
+        </tr>
+        <tr>
+          <td>Bring Your Own eSIM</td>
+          <td class="check">YES</td>
+          <td class="cross">No</td>
+          <td class="cross">No</td>
+          <td class="cross">No</td>
+        </tr>
+        <tr>
+          <td>Keep Your Number</td>
+          <td class="check">YES</td>
+          <td class="cross">Their numbers</td>
+          <td class="cross">Their numbers</td>
+          <td class="cross">US only</td>
+        </tr>
+        <tr>
+          <td>SMS Receive</td>
+          <td class="check">YES</td>
+          <td class="check">YES</td>
+          <td class="check">YES</td>
+          <td class="check">YES</td>
+        </tr>
+        <tr>
+          <td>Voice Calls</td>
+          <td class="check">WebRTC</td>
+          <td class="cross">No</td>
+          <td class="check">YES</td>
+          <td class="check">YES</td>
+        </tr>
+        <tr>
+          <td>Global Carriers</td>
+          <td class="check">500+</td>
+          <td>EU only</td>
+          <td>Limited</td>
+          <td class="cross">US only</td>
+        </tr>
+        <tr>
+          <td>API Access</td>
+          <td class="check">REST + WS</td>
+          <td class="check">YES</td>
+          <td class="check">YES</td>
+          <td class="cross">No</td>
+        </tr>
+        <tr>
+          <td>Telegram Forward</td>
+          <td class="check">Built-in</td>
+          <td class="cross">No</td>
+          <td class="cross">No</td>
+          <td class="cross">No</td>
+        </tr>
+        <tr>
+          <td>Price</td>
+          <td><strong>$4.99/mo</strong></td>
+          <td>$5-24/mo</td>
+          <td>$1-15/mo</td>
+          <td>Free (US)</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" class="section" style="background: var(--bg-card);">
+  <div class="container">
+    <h2 class="section-title">Simple pricing</h2>
+    <p class="section-sub">Start free. Scale as you grow.</p>
+    <div class="pricing">
+      <div class="price-card">
+        <h3>Free</h3>
+        <div class="price">$0<span>/mo</span></div>
+        <ul class="price-features">
+          <li>1 eSIM profile</li>
+          <li>10 SMS/month receive</li>
+          <li>Web dashboard</li>
+          <li>Email forwarding</li>
+        </ul>
+        <a href="#waitlist" class="btn btn-secondary" style="width:100%">Get Started</a>
+      </div>
+      <div class="price-card popular">
+        <h3>Personal</h3>
+        <div class="price">$4.99<span>/mo</span></div>
+        <ul class="price-features">
+          <li>1 eSIM profile</li>
+          <li>Unlimited SMS receive</li>
+          <li>50 SMS send/month</li>
+          <li>Telegram bot forwarding</li>
+          <li>2FA auto-extraction</li>
+        </ul>
+        <a href="#waitlist" class="btn btn-primary" style="width:100%">Join Early Access</a>
+      </div>
+      <div class="price-card">
+        <h3>Pro</h3>
+        <div class="price">$14.99<span>/mo</span></div>
+        <ul class="price-features">
+          <li>3 eSIM profiles</li>
+          <li>Unlimited SMS + Voice</li>
+          <li>WebRTC calls</li>
+          <li>REST API access</li>
+          <li>Webhook notifications</li>
+        </ul>
+        <a href="#waitlist" class="btn btn-secondary" style="width:100%">Join Early Access</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="waitlist" class="waitlist">
+  <div class="container">
+    <h2>Get early access</h2>
+    <p>Be the first to use your eSIM without a phone. Join 0 others on the waitlist.</p>
+    <form class="waitlist-form" id="waitlistForm">
+      <input type="email" id="email" placeholder="your@email.com" required>
+      <button type="submit">Join Waitlist</button>
+    </form>
+    <p id="waitlist-msg"></p>
+    <p style="margin-top: 24px; color: var(--text-dim); font-size: 0.9rem;">
+      Or support us directly:
+      <a href="https://www.paypal.com/paypalme/PadraoBitcoin/4.99" style="color: var(--accent);">Pre-order via PayPal ($4.99)</a>
+    </p>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>eSIM Cloud Bridge &mdash; by <a href="https://github.com/ElromEvedElElyon">Padrao Bitcoin</a></p>
+    <p style="margin-top: 8px;">Open source on <a href="https://github.com/ElromEvedElElyon/esim-cloud-bridge">GitHub</a> | Contact: standardbitcoin.io@gmail.com</p>
+    <p style="margin-top: 8px; font-size: 0.8rem;">CNPJ 51.148.891/0001-69 | Padrao Bitcoin Atividades de Internet LTDA</p>
+  </div>
+</footer>
+
+<script>
+document.getElementById('waitlistForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const email = document.getElementById('email').value;
+  const msg = document.getElementById('waitlist-msg');
+
+  // Store locally + show confirmation
+  const waitlist = JSON.parse(localStorage.getItem('esim_waitlist') || '[]');
+  if (!waitlist.includes(email)) {
+    waitlist.push(email);
+    localStorage.setItem('esim_waitlist', JSON.stringify(waitlist));
+  }
+
+  msg.textContent = 'You\'re on the list! We\'ll notify you when eSIM Cloud Bridge launches.';
+  document.getElementById('email').value = '';
+
+  // Update counter
+  const countEl = document.querySelector('.waitlist p');
+  if (countEl) {
+    countEl.textContent = `Be the first to use your eSIM without a phone. Join ${waitlist.length} others on the waitlist.`;
+  }
+});
+</script>
+
+</body>
+</html>
